@@ -6901,9 +6901,11 @@ if (btnContinuarSaludo) {
     btnCrearCredencial
   ) {
     btnCrearCredencial.style.display = "none";
-    for (let i = 1; i <= 10; i++) {
+    for (let i = 1; i <= 11; i++) {
       const imagen = document.createElement("img");
-      imagen.src = `./B${i}.jpeg`;
+      imagen.src = i === 11
+    ? "./BeinTiSiete.jpg"
+    : `./B${i}.jpeg`;
       imagen.alt = `Plantilla de credencial ${i}`;
       imagen.className = "plantilla-credencial";
 
@@ -6917,7 +6919,9 @@ imagen.addEventListener("click", () => {
     credencialB5B10Activa = false;
 
     // Guardar plantilla seleccionada
-    plantillaSeleccionada = `B${i}.jpeg`;
+    plantillaSeleccionada = i === 11
+    ? "BeinTiSiete.jpg"
+    : `B${i}.jpeg`;
 
     // Selector exclusivo de B8
     if (plantillaSeleccionada === "B8.jpeg") {
@@ -6930,7 +6934,7 @@ imagen.addEventListener("click", () => {
     credencialesVistas.add(i);
 
     // Mostrar CREAR después de visitar las 10
-    if (credencialesVistas.size === 10) {
+   if (credencialesVistas.size === 11) {
         btnCrearCredencial.style.display = "block";
     }
 
