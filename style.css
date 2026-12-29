@@ -783,13 +783,3 @@ transform: translate(-50%, -50%);
     display: block;
 }
 
-/* ==========================================
-   FUENTE EXCLUSIVA BEINTISIETE
-========================================== */
-
-@font-face {
-    font-family: "AstralMeltArmy";
-    src: url("./AstralMelt-Regular.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-}
