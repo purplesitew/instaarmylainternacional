@@ -6918,10 +6918,7 @@ imagen.addEventListener("click", () => {
     // Desactivar configuración exclusiva B5 y B10
     credencialB5B10Activa = false;
 
-    // Guardar plantilla seleccionada
-    plantillaSeleccionada = i === 11
-    ? "BeinTiSiete.jpg"
-    : `B${i}.jpeg`;
+   plantillaSeleccionada = `B${i}.jpeg`;
 
     // Selector exclusivo de B8
     if (plantillaSeleccionada === "B8.jpeg") {
@@ -6934,7 +6931,7 @@ imagen.addEventListener("click", () => {
     credencialesVistas.add(i);
 
     // Mostrar CREAR después de visitar las 10
-   if (credencialesVistas.size === 11) {
+if (credencialesVistas.size === 10) {
         btnCrearCredencial.style.display = "block";
     }
 
@@ -7389,12 +7386,7 @@ credencialB5B10Activa = false;
 credencialB7B9Activa = false;
 baseCredencialSinFoto = null;
 
-// Restaurar controles de personalización
-document.getElementById("zona-fotografia").classList.remove("oculta");
 
-document.getElementById("zona-seleccion-stickers").classList.remove("oculta");
-
-document.getElementById("capa-stickers").classList.remove("oculta");
 
     if (plantillaSeleccionada === "B1.jpeg") {
 
@@ -7457,9 +7449,7 @@ document.getElementById("capa-stickers").classList.remove("oculta");
             "B10PLANTILLA.jpeg"
         );
 
-    } else if (plantillaSeleccionada === "BeinTiSiete.jpg") {
-
-        await mostrarCredencialBeinTiSiete(datosCredencial);
+ 
 
     } else {
 
