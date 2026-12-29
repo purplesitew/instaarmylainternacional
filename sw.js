@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "insta-army-internacional-v54";
+const CACHE_NAME = "insta-army-internacional-v55";
 
 const ARCHIVOS_INICIALES = [
     "./",
@@ -27,10 +27,7 @@ const ARCHIVOS_INICIALES = [
 "./B5PLANTILLA.jpeg",
 "./B10PLANTILLA.jpeg",
 "./B7PLANTILLA.jpg",
-"./B9PLANTILLA.jpg",
-"./BeinTiSiete.jpg",
-"./BeinTiSieteplantilla.jpg",
-"./AstralMelt-Regular.ttf"
+"./B9PLANTILLA.jpg"
 ];
 
 // INSTALAR LA APLICACIÓN
