@@ -731,7 +731,10 @@ async function crearImagenCredencialTikTok() {
 
     // Obtener la credencial personalizada completa
     // con datos, fotografía, stickers y marcos
-    const imagenOriginal = obtenerImagenFrontalCredencial();
+    const imagenOriginal =
+    window.datosActualesPDF?.plantilla === "BeinTiSiete"
+        ? "./BeinTiSiete.jpg"
+        : obtenerImagenFrontalCredencial();
 
     const imagen = await cargarImagenPDF(imagenOriginal);
 
@@ -1160,6 +1163,25 @@ function obtenerReversoB8(bias) {
 // ==========================================
 
 async function descargarPDFB1() {
+
+         if (window.datosActualesPDF?.plantilla === "BeinTiSiete") {
+
+        const canvas = document.getElementById("canvas-credencial");
+
+        const enlace = document.createElement("a");
+
+        enlace.href = canvas.toDataURL("image/jpeg", 1.0);
+
+        enlace.download = "Insta-Army-BeinTiSiete.jpg";
+
+        document.body.appendChild(enlace);
+
+        enlace.click();
+
+        enlace.remove();
+
+        return;
+    }
 
     try {
 
@@ -2235,6 +2257,81 @@ async function mostrarCredencialPendiente(datos, archivoPlantilla) {
     });
 }
 
+/* ==========================================
+   CREDENCIAL ESPECIAL BEINTISIETE
+========================================== */
+
+async function mostrarCredencialBeinTiSiete(datos) {
+
+    const editor = document.getElementById("editor-credencial");
+    const creador = document.getElementById("creador-credencial");
+    const canvas = document.getElementById("canvas-credencial");
+    const contexto = canvas.getContext("2d");
+
+    // Cargar la fuente personalizada
+    await document.fonts.load('65px "AstralMeltArmy"');
+
+    // Cargar la plantilla original
+    const plantilla = new Image();
+
+    await new Promise((resolve, reject) => {
+        plantilla.onload = resolve;
+        plantilla.onerror = reject;
+        plantilla.src = "./BeinTiSieteplantilla.jpg";
+    });
+
+    canvas.width = 960;
+    canvas.height = 1280;
+
+    contexto.drawImage(plantilla, 0, 0, 960, 1280);
+
+    // Configuración del nombre
+    const nombre = datos.nombre;
+    let tamano = 65;
+
+    contexto.textAlign = "center";
+    contexto.textBaseline = "bottom";
+    contexto.fillStyle = "#D4AF37";
+    contexto.font = `${tamano}px "AstralMeltArmy"`;
+
+    // Ajustar nombres largos
+    while (
+        contexto.measureText(nombre).width > 420 &&
+        tamano > 20
+    ) {
+        tamano--;
+        contexto.font = `${tamano}px "AstralMeltArmy"`;
+    }
+
+    // Escribir el nombre encima de la línea dorada
+    contexto.fillText(nombre, 558, 718, 420);
+
+    // Guardar los datos del registro
+    window.datosCredencialActual = { ...datos };
+
+    window.datosActualesPDF = {
+        plantilla: "BeinTiSiete",
+        nombre: datos.nombre,
+        pais: datos.pais,
+        bias: datos.bias,
+        codigo: datos.codigo
+    };
+
+  // Ocultar controles exclusivos de personalización
+document.getElementById("zona-fotografia").classList.add("oculta");
+
+document.getElementById("zona-seleccion-stickers").classList.add("oculta");
+
+document.getElementById("capa-stickers").classList.add("oculta");
+    // Mostrar la credencial
+    creador.classList.add("oculta");
+    editor.classList.remove("oculta");
+
+    editor.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
 
 // ==========================================
 // MOSTRAR CREDENCIAL B2
@@ -7384,10 +7481,17 @@ if (resultado.codigo) {
     // ABRIR LA CREDENCIAL ELEGIDA EN EL REGISTRO
     // ==========================================
 
-    // Reiniciar controles de fotografías anteriores
-    credencialB5B10Activa = false;
-    credencialB7B9Activa = false;
-    baseCredencialSinFoto = null;
+   // Reiniciar controles de fotografías anteriores
+credencialB5B10Activa = false;
+credencialB7B9Activa = false;
+baseCredencialSinFoto = null;
+
+// Restaurar controles de personalización
+document.getElementById("zona-fotografia").classList.remove("oculta");
+
+document.getElementById("zona-seleccion-stickers").classList.remove("oculta");
+
+document.getElementById("capa-stickers").classList.remove("oculta");
 
     if (plantillaSeleccionada === "B1.jpeg") {
 
@@ -7449,6 +7553,10 @@ if (resultado.codigo) {
             datosCredencial,
             "B10PLANTILLA.jpeg"
         );
+
+    } else if (plantillaSeleccionada === "BeinTiSiete.jpg") {
+
+        await mostrarCredencialBeinTiSiete(datosCredencial);
 
     } else {
 
